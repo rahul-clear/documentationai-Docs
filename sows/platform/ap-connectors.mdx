@@ -2,10 +2,23 @@
 title: AP Connectors
 description: Add-on to deliver received invoices into Ariba or Coupa via connectors
 ---
-*Countries applicable: Only in C4 & C5 Peppol countries*
+_Countries applicable: Only in C4 & C5 Peppol countries_
 
-✓ ClearTax auto "lands" received invoices to an Ariba or Coupa via connectors (includes transformation on cXML format)
+✓ Clear Platform will move the compliant eInvoices received on C3/C4 (and Email\* - in Germany only) to Ariba or Coupa.
 
-- Customers can also request to define Business Rules for routing documents to different destinations.
+✓ eInvoices are converted from XML format to required format that Ariba or Coupa supports
 
-✓ Delivery status is visible on your dashboard and audit trail.
+✓ Status of delivery will be available on UI (SaaS Portal)
+
+✓ Currently. retrieving status of document post delivery to Coupa, i.e. any action taken in Coupa syncing back to Clear is not in scope.
+
+✓ Every call to Coupa is logged with its request, result and time
+
+**How a successful Clear to Ariba/Coupa connection is established?**
+
+- In Coupa, open Setup → Integrations → OAuth2/OpenID Connect Clients and create a client with grant type Client Credentials.
+- Give it these scopes: [core.common.read](http://core.common.read) [core.invoice.read](http://core.invoice.read) core.invoice.write [core.supplier.read](http://core.supplier.read) core.purchase\_[order.read](http://order.read).
+- In ClearTax, open Configuration → Integrations → Coupa and enter your Coupa host, client ID and client secret.
+- ClearTax checks the connection with one read-only call before switching the integration on.
+
+_Email\* - Email inbox address is provided by Clear on request and customers are recommended to route all eInvoices post received in their Email to Clear provided Email inbox_
