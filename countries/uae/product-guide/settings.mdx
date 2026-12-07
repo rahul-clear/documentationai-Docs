@@ -193,7 +193,7 @@ The API Clients table shows:
 | Label | The name you gave the client (e.g. "SAP Production", "NetSuite Sandbox") |
 | Status | Active or Inactive - inactive clients can't be used to make API calls |
 | Workspace name | The workspace the client belongs to |
-| Products | Which products/scopes the client can access (e.g. All Products (Workspace Admin)) |
+| Products | Which products/scopes the client can access |
 | Created by | The user who created the client |
 | Created on | Timestamp of creation |
 | Actions | Edit (change label/scope), Delete (revoke immediately) |
@@ -208,14 +208,14 @@ Go to Settings &rarr; Integrations &rarr; API Clients and click Create API Clien
 
 <Image src="https://raw.githubusercontent.com/rahul-clear/documentationai-Docs/main/images/countries/uae/product-guide/settings/api-client-create-form.jpg" width="1400" height="766" alt="Create API Client form with Workspace, Label, Products, Expiration, Notification email ID and IP Whitelisting fields" />
 
-| Field | What to enter |
-| --- | --- |
-| Workspace (required) | The workspace the API client is created for. This is pre-filled with your current workspace. |
-| Label (required) | A name for the client, e.g. "SAP Production". Must be unique within the workspace. |
-| Products (required) | The products the client can access. Tick EInvoice, or All Products (Workspace Admin) for full workspace access. Use Unselect all to clear the selection. |
-| Expiration (required) | How long access tokens generated with this client stay valid. Choose Never expires if your ERP should not need to refresh the token. |
-| Notification email ID (required) | One or more email addresses that receive updates and reminders about this client (for example, before a token expires). Type an address and press Enter to add it. |
-| IP Whitelisting (optional) | One or more IP addresses or CIDR ranges. When set, API calls using this client or its access tokens are accepted only from these IPs. Click + Add to add more. Leave blank to allow any IP. |
+| Field | Required | What to enter |
+| --- | --- | --- |
+| Workspace | Yes | Pre-filled with your current workspace. |
+| Label | Yes | A name for the client. Must be unique within the workspace. |
+| Products | Yes | Tick EInvoice, or All Products (Workspace Admin) for full workspace access. |
+| Expiration | Yes | How long access tokens generated with this client stay valid, e.g. Never expires. |
+| Notification email ID | Yes | Addresses that receive updates and reminders about this client. Type an address and press Enter to add it. |
+| IP Whitelisting | No | IP addresses or CIDR ranges allowed to call the API with this client. Click + Add for more; leave blank to allow any IP. |
 
 **Step 3 - Click Create and copy the Client Secret**
 
