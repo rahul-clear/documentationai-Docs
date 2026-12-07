@@ -227,7 +227,7 @@ SMTP fields:
 
 At the bottom, the Connection to your host server card includes a Test Connection button. Click it to verify credentials before saving. Then click Save Changes at the top-right to persist.
 
-### Integrations - API Clients
+### Integrations - API Client Secrets and Tokens
 
 API Clients is where you create and manage credentials for programmatic access. Each API client generates an access token that your ERP or middleware uses to authenticate calls to the ClearTax API.
 
@@ -276,11 +276,11 @@ Click Create. ClearTax shows the **Client Secret** for the new client.
 Click Copy and store the Client Secret somewhere secure (for example, your ERP's credential store or a password vault) straight away. It is shown only once and **won't be available later**. If you lose it, you will need to create a new API client.
 </Callout>
 
-Your ERP or middleware uses the Client Secret to generate access tokens. Click See how to use this securely for guidance.
+The Client Secret is used to generate an access token, either from the UI or through the APIs. Click See how to use this securely for guidance. To generate a never-expiring token from the UI, follow the step below.
 
-**Step 4 - (Optional) Generate a never-expiring access token**
+**Step 4 - Generate a never-expiring access token from the UI**
 
-If you would rather give your ERP a ready-made access token than have it generate tokens from the Client Secret, click Generate access token under "Need a never expiring access token instead?".
+Click Generate access token under "Need a never expiring access token instead?".
 
 An "Access token created successfully" message appears and the **Access token** is shown below the Client Secret.
 
