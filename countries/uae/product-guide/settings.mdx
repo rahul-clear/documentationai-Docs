@@ -198,4 +198,51 @@ The API Clients table shows:
 | Created on | Timestamp of creation |
 | Actions | Edit (change label/scope), Delete (revoke immediately) |
 
-Click Create API Client (top-right) to add a new one. When you do, ClearTax generates the credentials once - copy them into your ERP/middleware configuration immediately. For rotation, create a new client, cut your ERP over to it, then delete the old one.
+#### Creating an API client
+
+**Step 1 - Open the Create API Client form**
+
+Go to Settings &rarr; Integrations &rarr; API Clients and click Create API Client (top-right).
+
+**Step 2 - Fill in the client details**
+
+<Image src="https://raw.githubusercontent.com/rahul-clear/documentationai-Docs/main/images/countries/uae/product-guide/settings/api-client-create-form.jpg" width="1400" height="766" alt="Create API Client form with Workspace, Label, Products, Expiration, Notification email ID and IP Whitelisting fields" />
+
+| Field | What to enter |
+| --- | --- |
+| Workspace (required) | The workspace the API client is created for. This is pre-filled with your current workspace. |
+| Label (required) | A name for the client, e.g. "SAP Production". Must be unique within the workspace. |
+| Products (required) | The products the client can access. Tick EInvoice, or All Products (Workspace Admin) for full workspace access. Use Unselect all to clear the selection. |
+| Expiration (required) | How long access tokens generated with this client stay valid. Choose Never expires if your ERP should not need to refresh the token. |
+| Notification email ID (required) | One or more email addresses that receive updates and reminders about this client (for example, before a token expires). Type an address and press Enter to add it. |
+| IP Whitelisting (optional) | One or more IP addresses or CIDR ranges. When set, API calls using this client or its access tokens are accepted only from these IPs. Click + Add to add more. Leave blank to allow any IP. |
+
+**Step 3 - Click Create and copy the Client Secret**
+
+Click Create. ClearTax shows the **Client Secret** for the new client.
+
+<Image src="https://raw.githubusercontent.com/rahul-clear/documentationai-Docs/main/images/countries/uae/product-guide/settings/api-client-client-secret.jpg" width="1400" height="762" alt="Client Secret shown after creating the API client, with Copy and Generate access token buttons" />
+
+<Callout kind="warning" collapsed="false">
+Click Copy and store the Client Secret somewhere secure (for example, your ERP's credential store or a password vault) straight away. It is shown only once and **won't be available later**. If you lose it, you will need to create a new API client.
+</Callout>
+
+Your ERP or middleware uses the Client Secret to generate access tokens. Click See how to use this securely for guidance.
+
+**Step 4 - (Optional) Generate a never-expiring access token**
+
+If you would rather give your ERP a ready-made access token than have it generate tokens from the Client Secret, click Generate access token under "Need a never expiring access token instead?".
+
+An "Access token created successfully" message appears and the **Access token** is shown below the Client Secret.
+
+<Image src="https://raw.githubusercontent.com/rahul-clear/documentationai-Docs/main/images/countries/uae/product-guide/settings/api-client-access-token.jpg" width="1400" height="765" alt="Access token created successfully, showing the Client Secret and Access token with Copy buttons" />
+
+Click Copy next to the Access token and store it securely, just like the Client Secret.
+
+**Step 5 - Return to the API Clients list**
+
+Click Back (or Back to API clients at the top). The new client now appears in the API Clients table with status Active.
+
+<Callout kind="info" collapsed="false">
+To rotate credentials, create a new API client, switch your ERP over to it, then delete the old one. Deleting a client revokes its access immediately.
+</Callout>
