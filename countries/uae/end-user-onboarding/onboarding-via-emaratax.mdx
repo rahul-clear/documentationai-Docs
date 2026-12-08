@@ -86,32 +86,68 @@ Once the name of the workspace and turnover is set up, the user has to provide t
 
 <Image src="https://raw.githubusercontent.com/rahul-clear/documentationai-Docs/main/images/countries/uae/product-guide/onboarding/personalise-profile.jpg" width="1400" height="700" alt="Personalisation - name and designation" />
 
-### Step 14: Welcome page
+### Step 14: Welcome
 
-Now the account is created on ClearTax and the user can start with e-Invoicing. The user will see a welcome screen with an e-Invoicing card. The user will click on the e-Invoicing option.
+The account is now created and the setup wizard opens. A panel on the left tracks progress through **Welcome**, **Add Country** and **Create Business Profile**: a green tick marks a finished step, and a highlighted circle marks the current one.
 
-<Image src="https://raw.githubusercontent.com/rahul-clear/documentationai-Docs/main/images/countries/uae/product-guide/onboarding/welcome-popup-1.jpg" width="1400" height="698" alt="Welcome screen with e-Invoicing card" />
+The Welcome screen, **Say hello to E-invoicing**, lists what the product does: convenient onboarding, real-time invoice sharing on Peppol, and timely reporting of invoices to the tax authority. The user clicks **Continue**. Nothing is saved on this screen.
 
-<Image src="https://raw.githubusercontent.com/rahul-clear/documentationai-Docs/main/images/countries/uae/product-guide/onboarding/welcome-popup-2.jpg" width="1400" height="701" alt="Welcome screen - e-Invoicing option selected" />
+<Image src="https://raw.githubusercontent.com/rahul-clear/documentationai-Docs/main/images/countries/uae/end-user-onboarding/new-onboarding/welcome.png" width="1400" height="763" alt="Welcome screen with the Continue button" />
 
-### Step 15: Business profile setup
+### Step 15: Add Country
 
-The user will proceed to e-Invoicing to get the basic information about e-Invoicing and how it works. Upon clicking on the "Continue" button, the user will be taken to the "Business profile" page. In some scenarios the TRN and organisation name are prefilled as per the details fetched from EmaraTax - the user should verify them. If they are not prefilled, the user needs to enter the TRN and organisation name exactly as registered on EmaraTax. Both of these details will be used while generating e-invoices.
+On **Select your first country**, the user clicks the **UAE** card (it turns blue when selected) and then **Add country**. The button stays greyed out until a country is selected.
 
-<Image src="https://raw.githubusercontent.com/rahul-clear/documentationai-Docs/main/images/countries/uae/product-guide/onboarding/business-profile-vat-type.png" width="1400" height="700" alt="Business profile page with TRN and organisation name fields" />
+<Image src="https://raw.githubusercontent.com/rahul-clear/documentationai-Docs/main/images/countries/uae/end-user-onboarding/new-onboarding/add-country.png" width="1400" height="763" alt="Add Country screen with UAE selected and Add country active" />
 
-<Callout kind="info" collapsed="false">
-Select the VAT Registration Type that matches your tax registration. If you are not VAT registered, select **Not registered** and enter your entity or business name in the TRN field instead of a TRN - no validations are applied. In all other cases, enter your actual TRN. See [Understand your tax registration type](/countries/uae/end-user-onboarding/overview#understand-your-tax-registration-type).
-</Callout>
+Only one country is set up here. Other countries can be added later from **Business Settings** once this setup is finished. **Back** returns to the Welcome screen.
 
-### Step 16: Completion of onboarding and landing to E-Invoice
+### Step 16: Enter the EmaraTax email ID
 
-The business profile of the user is set up the same as the details in EmaraTax, and the user is taken to the ClearTax e-Invoice dashboard where both sales and purchase documents can be seen along with shortcuts to different features. Once the TIN has been added in Business settings (see the note below), the user can begin exchanging invoices.
+On **Fetch your business details from EmaraTax**, the user enters the email ID used to onboard on EmaraTax in the **EmaraTax email ID** field and clicks **Fetch details**. ClearTax looks up the TRN, business names and PEPPOL IDs linked to that email and sends a one-time code to it.
 
-<Image src="https://raw.githubusercontent.com/rahul-clear/documentationai-Docs/main/images/countries/uae/product-guide/onboarding/dashboard.jpg" width="1400" height="699" alt="ClearTax e-Invoice dashboard" />
+<Image src="https://raw.githubusercontent.com/rahul-clear/documentationai-Docs/main/images/countries/uae/end-user-onboarding/new-onboarding/enter-emaratax-email.png" width="1400" height="764" alt="EmaraTax email ID field with the Fetch details button" />
 
 <Callout kind="warning" collapsed="false">
-Before exchanging invoices, the user must also add the TIN in **Settings > Business settings**. Invoices can be exchanged only after the TIN is added there. See [Add the new TIN in Business settings](/countries/uae/end-user-onboarding/entity-onboarding#step-1-add-the-new-tin-in-business-settings).
+Use the exact email registered on EmaraTax, not a personal or team alias. A different email returns no TINs, or another business's TINs. Only TINs onboarded on EmaraTax with ClearTax as ASP (Steps 1-9 above) can be fetched.
 </Callout>
 
-With this, the setup of the account on ClearTax is complete, with the taxpayer onboarding ClearTax as ASP via EmaraTax.
+### Step 17: Verify the email with the OTP
+
+On **Verify your email**, the user enters the 6-digit code sent to the EmaraTax email (shown partly masked on screen) in **One-time password** and clicks **Verify**. This confirms the user has access to that EmaraTax account.
+
+<Image src="https://raw.githubusercontent.com/rahul-clear/documentationai-Docs/main/images/countries/uae/end-user-onboarding/new-onboarding/verify-otp.png" width="1400" height="767" alt="Verify your email screen with the one-time password field" />
+
+If the code hasn't arrived, check spam and click **Resend code**. To use a different email, click **Change email** to go back to Step 16.
+
+### Step 18: Select the TINs to add
+
+An **Email Verified** banner confirms the OTP, and the screen shows how many TINs were found for the email. The user ticks each TIN to add to the workspace (or the header checkbox to select all), checks that **Business name (TRN)** and **TRN** are filled for every ticked row, and clicks **Add N TIN(s) & proceed**. The button counts the ticked rows.
+
+<Image src="https://raw.githubusercontent.com/rahul-clear/documentationai-Docs/main/images/countries/uae/end-user-onboarding/new-onboarding/select-tins.png" width="1400" height="764" alt="Select TINs to add, with two TINs under one TRN ticked" />
+
+| Column | What it holds | Editable |
+| --- | --- | --- |
+| Business name (TRN) | Name of the VAT-registered entity that owns the TRN | Yes |
+| TRN | 15-digit Tax Registration Number | Yes, when not fetched |
+| Business name (TIN) | Legal name of the entity behind the TIN | No |
+| TIN | 10-digit Tax Identification Number | No |
+| PEPPOL ID | Peppol address: `0235:` followed by the TIN | No |
+
+- Fetched values are prefilled. Where the TRN fields are empty, the user types them in.
+- Several TINs can share one TRN, such as in a VAT group. Each TIN is still added as its own row under that TRN.
+- If the business is not VAT registered and has no TRN, enter the business entity name in both the TRN name and TRN fields. They are required to add the TIN. See [Understand your tax registration type](/countries/uae/end-user-onboarding/overview#understand-your-tax-registration-type).
+- A TIN left unticked can be added later from Business settings (see [New Entity Onboarding](/countries/uae/end-user-onboarding/entity-onboarding)).
+- If the TINs listed aren't the user's, **Not my details, try another email** restarts from Step 16.
+
+### Step 19: All set - go to the dashboard
+
+An **All set** banner confirms the TINs are in the workspace. The user clicks **Go to dashboard** to open E-Invoicing.
+
+<Image src="https://raw.githubusercontent.com/rahul-clear/documentationai-Docs/main/images/countries/uae/end-user-onboarding/new-onboarding/all-set-go-to-dashboard.png" width="1400" height="766" alt="All set banner with the Go to dashboard button" />
+
+On the dashboard the country picker at the top shows **UAE**. The **Type TRN/Branch** search beside it switches between businesses: it lists each TRN with its TINs nested underneath, and expanding a TRN shows its TINs. From here the user can import and manage sales and purchase documents.
+
+<Image src="https://raw.githubusercontent.com/rahul-clear/documentationai-Docs/main/images/countries/uae/end-user-onboarding/new-onboarding/dashboard-trn-tin-switcher.png" width="1400" height="762" alt="Dashboard TRN and TIN switcher" />
+
+With this, the setup of the account on ClearTax is complete, with the taxpayer onboarding ClearTax as ASP via EmaraTax. If anything goes wrong during Steps 16-18, see [Error Scenarios](/countries/uae/end-user-onboarding/error-scenarios#fetching-tins-from-emaratax).

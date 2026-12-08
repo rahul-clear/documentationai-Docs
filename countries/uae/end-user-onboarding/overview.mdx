@@ -27,19 +27,16 @@ A large conglomerate can have a combination of these registration types across i
 
 ### What to enter on ClearTax
 
-The VAT Registration Type is selected on two screens:
+ClearTax fetches your TINs from EmaraTax, along with the TRN and business names where available. When you select the TINs to add (during onboarding, or from **Add TRNs & TINs** in **Settings > Business settings**), each ticked TIN needs a **Business name (TRN)** and a **TRN**:
 
-- The **Add new TRNs** modal in **Settings > Business settings**, using the **VAT Registration Type** dropdown
-- The **Create Business Profile** step after selecting e-Invoicing, using the **VAT Registration Type** radio buttons (**Single VAT**, **Group VAT**, **Not registered**)
-
-| Your registration type | Select | TRN field | Business / Organisation Name |
-| --- | --- | --- | --- |
-| VAT Group | Group VAT | Your actual Group TRN | Your business name |
-| VAT Registered | Single VAT | Your actual TRN | Your business name |
-| Not VAT Registered | Not registered | A free-text name, such as your entity or business name, instead of a TRN | Your business name - this can be the same as the free text entered in the TRN field |
+| Your registration type | Business name (TRN) | TRN |
+| --- | --- | --- |
+| VAT Group | The group's business name | Your actual Group TRN - each child entity's TIN is added as its own row under it |
+| VAT Registered | Your business name | Your actual TRN |
+| Not VAT Registered | Your business entity name | Your business entity name, instead of a TRN |
 
 <Callout kind="info" collapsed="false">
-If you are **not VAT registered**, select the same **Not registered** option on both screens. The TRN field accepts free text in this case, and no validations are applied to the details entered.
+If you are **not VAT registered**, enter your business entity name in both fields. They are required to add the TIN.
 </Callout>
 
 See [Error Scenarios](/countries/uae/end-user-onboarding/error-scenarios) for validation failures that can occur during either flow.
