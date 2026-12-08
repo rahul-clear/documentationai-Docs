@@ -63,7 +63,7 @@ Click Filter to open the side panel. Structure and interaction are the same as S
 - **Validation Date Range** - new on the Purchase side. Filter by the date the document was validated on receipt.
 - **Document Number** - free-text search on your supplier's invoice number.
 - **Seller VAT** - free-text search on supplier VAT identifier.
-- **Government Reporting Status** - same as Sales: Not Submitted, Processing, Accepted, Withdrawn.
+- **Government Reporting Status** - same as Sales: Not Submitted, Processing, Accepted, Rejected, Failed, Withdrawn.
 - **Document Type** - Commercial invoice, Credit Note, Debit Note, Tax invoice, Prepayment Receipt.
 - **Document Status** - checkbox list matching the top-of-page status tiles.
 
@@ -153,7 +153,7 @@ For received supplier invoices, the terminal state is Received + Accepted. For s
 
 ### Government Reporting Status (FTA)
 
-Same set of values as Sales: Not Submitted, Processing, Accepted, Withdrawn. Runs in parallel with Document Status because FTA reporting is a separate flow.
+Same set of values as Sales: Not Submitted, Processing, Accepted, Rejected, Failed, Withdrawn. For invoices you receive, this is the status of your own (buyer's) report to the FTA. Runs in parallel with Document Status because FTA reporting is a separate flow.
 
 ## Self-billed invoices
 
@@ -196,7 +196,7 @@ Pending -> Submitted to exchange network -> Delivered to seller network -> Deliv
 
 At any point, submission may enter a Failed state - typically due to schema or business-rule validation issues on your supplier's data, missing mandatory fields, or FTA-side rejection. Fix the underlying issue (via Edit) and click Send to resubmit. Reading errors follows the same pattern as outbound - see [Sales Documents - Troubleshooting](/countries/uae/product-guide/sales-documents#troubleshooting).
 
-In parallel, the FTA Government Reporting Status transitions Not Submitted &rarr; Processing &rarr; Accepted (or Withdrawn).
+In parallel, the FTA Government Reporting Status transitions Not Submitted &rarr; Processing &rarr; Accepted (or Rejected, Failed or Withdrawn), the same way as for outbound invoices.
 
 ### Filtering to see only self-billed documents
 

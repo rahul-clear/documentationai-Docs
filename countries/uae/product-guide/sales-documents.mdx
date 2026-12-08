@@ -43,7 +43,7 @@ Each row is one document. Default columns:
 | Checkbox | Select the row for bulk actions |
 | Document Number | Your invoice number (clickable - opens the detail view) |
 | Document Status | ClearTax's view of where the document is |
-| Government Reporting Status | FTA's view of the reporting outcome (Not Submitted / Processing / Accepted / Withdrawn) |
+| Government Reporting Status | FTA's view of the reporting outcome (Not Submitted / Processing / Accepted / Rejected / Failed / Withdrawn) |
 | Document Date | Invoice issue date |
 | Document Type | Commercial invoice, Credit note, Self-Billed Invoice, etc. |
 | Customer Name | Buyer's legal name |
@@ -69,7 +69,7 @@ Filters are grouped into sections. Use the Search Filters box at the top to jump
 - **Customer Name** - free-text search on buyer name.
 - **Customer TRN** - free-text search on buyer TRN.
 - **Document Status** - checkbox list matching the status tiles at the top.
-- **Government Reporting Status** - Not Submitted, Processing, Accepted, Withdrawn.
+- **Government Reporting Status** - Not Submitted, Processing, Accepted, Rejected, Failed, Withdrawn.
 - **Document Type** - Commercial invoice, Credit note, Self-billed invoice, Self billed credit note, Invoice out of scope of tax, Credit note related to goods or services.
 
 <Image src="https://raw.githubusercontent.com/rahul-clear/documentationai-Docs/main/images/countries/uae/product-guide/sales-documents/filter-status-doctype.jpg" width="1400" height="797" alt="Filter panel: Status and Document Type" />
@@ -199,7 +199,9 @@ Every outbound document carries two independent status values throughout its lif
 | Not Submitted | Reporting to the FTA has not yet been attempted |
 | Processing | Report has been submitted; FTA is validating |
 | Accepted | FTA has accepted the report - terminal success state |
-| Withdrawn | The document has been withdrawn from the FTA record |
+| Rejected | FTA has rejected the report. The rejection reason is shown |
+| Failed | FTA did not reply after 3 attempts, or the report couldn't be delivered |
+| Withdrawn | The document failed after the FTA had accepted its report, so the report was withdrawn automatically |
 
 ## Troubleshooting
 
@@ -207,6 +209,8 @@ When a document fails validation or submission, ClearTax surfaces the errors in 
 
 1. On the list view - the row shows Failed under Document Status and (usually) Not Submitted or Withdrawn under Government Reporting Status.
 2. Inside the document's detail view - a red "Invoice exchange error/warnings" banner appears above the Invoice Details section.
+
+A document that fails after leaving ClearTax shows a failure reason: **C3_NOT_REACHABLE**, **MLS_TIMEOUT**, **C3_VALIDATION_ERROR** or **C4_NOT_REACHABLE**. See [Document Status](/countries/uae/invoice-lifecycle/overview#document-status) for what each means, and [Status Lifecycle](/countries/uae/invoice-lifecycle/status-lifecycle) for what to do in each case.
 
 ### Reading the error banner
 

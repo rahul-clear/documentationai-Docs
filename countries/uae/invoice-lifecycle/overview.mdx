@@ -47,10 +47,17 @@ The ClearTax e-invoicing product shows two statuses for every invoice:
 
 An invoice can move to **Failed** for any of the following reasons:
 
-- Syntax/Business rule validation failed at C2
-- C3 is down for an extended period, so automatic retries are exhausted
-- Syntax/Business rule validation failed at C3
-- C4 is permanently not reachable
+- Syntax/Business rule validation failed at C2. The errors are shown on the invoice.
+- A failure after C2. The invoice shows one of these failure reasons:
+
+| Failure reason | Meaning |
+| --- | --- |
+| **C3_NOT_REACHABLE** | The buyer's access point (C3) can't be reached, for example because the buyer isn't registered on Peppol |
+| **MLS_TIMEOUT** | The invoice was sent, but the buyer's access point never confirmed delivery |
+| **C3_VALIDATION_ERROR** | The buyer's access point rejected the invoice. Its reason is shown |
+| **C4_NOT_REACHABLE** | The buyer's access point accepted the invoice but couldn't deliver it to the buyer (C4) |
+
+ClearTax makes up to 3 attempts to deliver the invoice to C3, and the final status is shown within about 30 minutes.
 
 ### Government Reporting Status
 
@@ -59,6 +66,12 @@ An invoice can move to **Failed** for any of the following reasons:
 | **Not Submitted** | The TDD has not been sent to C5                                                 |
 | **Processing**    | The TDD has been received by C5                                                 |
 | **Accepted**      | The TDD has been validated successfully by C5                                   |
-| **Withdrawn**     | The TDD has been withdrawn from C5's records due to failure of invoice exchange |
+| **Rejected**      | C5 rejected the TDD. The rejection reason is shown                              |
+| **Failed**        | C5 did not reply after 3 attempts, or the TDD couldn't be delivered to C5       |
+| **Withdrawn**     | The invoice exchange failed after C5 had accepted the TDD, so ClearTax withdrew the TDD automatically |
+
+ClearTax makes up to 3 attempts to report each TDD, waiting up to 10 minutes for C5's reply each time. When the attempts are used up, the status shows **Failed** or **Rejected** instead of staying in **Processing**. A TDD is withdrawn only if C5 had already accepted it.
+
+The same statuses apply to the buyer's own TDD for received invoices, and to self-billed invoices, where buyer and seller are swapped (for example, **Delivered to Seller**).
 
 See [Status Lifecycle](/countries/uae/invoice-lifecycle/status-lifecycle) for how these two statuses change together in each scenario.

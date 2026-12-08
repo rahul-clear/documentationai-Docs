@@ -4,6 +4,23 @@ description: Site-wide release notes and versioning information
 ---
 Release notes for ClearTax's E-Invoicing products and documentation, newest first.
 
+<Update label="2026-12-08" description="UAE - C3 and C5 failure handling (Phase 1)" tags={["UAE", "Improvement"]}>
+  - **Two new Government Reporting statuses: Rejected and Failed.** Rejected means the FTA rejected the tax report (the reason is shown). Failed means the FTA never answered after 3 attempts, or the report couldn't be delivered. Previously, these stayed in **Processing**.
+  - **Faster retries to the buyer (C3).** Up to 3 attempts; the final status is shown within about 30 minutes instead of up to 45.
+  - **Clear failure reasons on a Failed invoice:** **C3_NOT_REACHABLE**, **MLS_TIMEOUT**, **C3_VALIDATION_ERROR** and **C4_NOT_REACHABLE**.
+  - **Retries to the FTA (C5).** Up to 3 attempts for each tax report, with up to 10 minutes' wait for each reply.
+  - **Smarter withdraw.** If the invoice fails after the FTA has accepted its tax report, the report is withdrawn automatically and Reporting shows **Withdrawn**. Previously, a withdraw was sent whenever the invoice failed.
+  - **Received and self-billed invoices** follow the same statuses (with buyer and seller swapped for self-billing).
+  - **APIs and webhooks** can return the `REJECTED` and `FAILED` reporting statuses and the new failure reason codes.
+
+  **Pages updated:**
+
+  - [Invoice Lifecycle - Overview](/countries/uae/invoice-lifecycle/overview#document-and-government-reporting-status) - failure reasons table; Rejected and Failed reporting statuses; retry and withdraw behaviour
+  - [Invoice Lifecycle - Status Lifecycle](/countries/uae/invoice-lifecycle/status-lifecycle) - Validation Failed at C3, C3 is Temporarily Down, Validation Failed at C5, C5 is Temporarily Down, C4 is Permanently Not Reachable; updated next steps for the two C5 scenarios
+  - [Product Guide - Sales Documents](/countries/uae/product-guide/sales-documents#troubleshooting) - status lists and table; failure reasons in Troubleshooting
+  - [Product Guide - Purchase Documents](/countries/uae/product-guide/purchase-documents) - status lists; received and self-billed invoices
+</Update>
+
 <Update label="2026-12-08" description="UAE - New ClearTax onboarding flow" tags={["UAE", "New Feature"]}>
   Setting up a new workspace on ClearTax now takes three steps after sign-up: **Welcome**, **Add Country** and **Create Business Profile**. In Create Business Profile you enter your EmaraTax email ID, verify it with a one-time code, and select the TINs to add. The TRN, business names and PEPPOL IDs are fetched from EmaraTax.
 
