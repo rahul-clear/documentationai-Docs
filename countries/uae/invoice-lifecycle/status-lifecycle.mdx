@@ -64,19 +64,17 @@ Invoices can fail validation at C3 in the following cases:
 | 3 | Invoice Validated by C2 | Submitted to Exchange Network | Not Submitted |
 | 4 | Invoice Sent by C2 to C3 | Submitted to Exchange Network | Not Submitted |
 | 5 | TDD Created | Submitted to Exchange Network | Not Submitted |
-| 6 | Invoice Reception Failure by C3 (attempt 1 of 3) | Submitted to Exchange Network | Not Submitted |
+| 6 | Invoice Reception Failure by C3 (1/3 Retry) | Submitted to Exchange Network | Not Submitted |
 | 7 | TDD Received by C5 | Submitted to Exchange Network | Processing |
-| 8 | Invoice Reception Failure by C3 (attempt 2 of 3) | Submitted to Exchange Network | Processing |
+| 8 | Invoice Reception Failure by C3 (2/3 Retry) | Submitted to Exchange Network | Processing |
 | 9 | TDD Validated by C5 | Submitted to Exchange Network | Accepted |
-| 10 | Invoice Reception Failure by C3 (attempt 3 of 3) - failure reason C3_NOT_REACHABLE | Failed | Accepted |
-| 11 | Accepted TDD withdrawn from C5 automatically | Failed | Failed |
-
-ClearTax tries to deliver the invoice to C3 3 times in total. After the third failed attempt, the invoice is marked **Failed** with the reason **C3_NOT_REACHABLE**, and any TDD already accepted by the FTA is withdrawn automatically.
+| 10 | Invoice Reception Failure by C3 (3/3 Retry) | Failed | Accepted |
+| 11 | TDD Withdrawn from C5 | Failed | Withdrawn |
 
 **Next steps for the user/taxpayer:**
 
-1. Check whether the buyer is registered on the Peppol network.
-2. If the buyer is not on Peppol, resubmit the invoice with the dummy Peppol ID.
+- Retry the invoice at a later point in time without changing any part of the invoice data.
+- The retry count will be updated after data analysis.
 
 ## Invoice Validation Failed at C5
 

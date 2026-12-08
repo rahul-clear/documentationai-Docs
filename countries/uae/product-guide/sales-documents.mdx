@@ -43,7 +43,7 @@ Each row is one document. Default columns:
 | Checkbox | Select the row for bulk actions |
 | Document Number | Your invoice number (clickable - opens the detail view) |
 | Document Status | ClearTax's view of where the document is |
-| Government Reporting Status | FTA's view of the reporting outcome (Not Submitted / Processing / Accepted / Withdrawn / Failed / Rejected) |
+| Government Reporting Status | FTA's view of the reporting outcome (Not Submitted / Processing / Accepted / Withdrawn) |
 | Document Date | Invoice issue date |
 | Document Type | Commercial invoice, Credit note, Self-Billed Invoice, etc. |
 | Customer Name | Buyer's legal name |
@@ -69,7 +69,7 @@ Filters are grouped into sections. Use the Search Filters box at the top to jump
 - **Customer Name** - free-text search on buyer name.
 - **Customer TRN** - free-text search on buyer TRN.
 - **Document Status** - checkbox list matching the status tiles at the top.
-- **Government Reporting Status** - Not Submitted, Processing, Accepted, Withdrawn, Failed, Rejected.
+- **Government Reporting Status** - Not Submitted, Processing, Accepted, Withdrawn.
 - **Document Type** - Commercial invoice, Credit note, Self-billed invoice, Self billed credit note, Invoice out of scope of tax, Credit note related to goods or services.
 
 <Image src="https://raw.githubusercontent.com/rahul-clear/documentationai-Docs/main/images/countries/uae/product-guide/sales-documents/filter-status-doctype.jpg" width="1400" height="797" alt="Filter panel: Status and Document Type" />
@@ -164,7 +164,7 @@ The detail view header changes based on the document's state:
 
 **Successfully delivered document** (Delivered to buyer + Accepted) - only Edit is shown. Send Document is hidden - the network has already completed delivery.
 
-**Failed document requiring action** (Failed + Not Submitted, Withdrawn or Failed) - both Send Document and Edit are shown, along with an "Invoice exchange error/warnings" banner at the top of the content area.
+**Failed document requiring action** (Failed + Not Submitted or Withdrawn) - both Send Document and Edit are shown, along with an "Invoice exchange error/warnings" banner at the top of the content area.
 
 <Image src="https://raw.githubusercontent.com/rahul-clear/documentationai-Docs/main/images/countries/uae/product-guide/sales-documents/header-states-failed.jpg" width="1400" height="795" alt="Failed document detail view with error banner" />
 
@@ -200,28 +200,13 @@ Every outbound document carries two independent status values throughout its lif
 | Processing | Report has been submitted; FTA is validating |
 | Accepted | FTA has accepted the report - terminal success state |
 | Withdrawn | The document has been withdrawn from the FTA record |
-| Failed | Delivery to the buyer's access point could not be completed after 3 attempts (for example, reason C3_NOT_REACHABLE). Any report already accepted by the FTA is withdrawn automatically |
-| Rejected | The document was rejected during processing |
 
 ## Troubleshooting
 
 When a document fails validation or submission, ClearTax surfaces the errors in two places:
 
-1. On the list view - the row shows Failed under Document Status and (usually) Not Submitted, Withdrawn or Failed under Government Reporting Status.
+1. On the list view - the row shows Failed under Document Status and (usually) Not Submitted or Withdrawn under Government Reporting Status.
 2. Inside the document's detail view - a red "Invoice exchange error/warnings" banner appears above the Invoice Details section.
-
-### Why is my invoice Failed?
-
-An invoice is marked **Failed** when it can't be delivered to the buyer's Peppol access point. ClearTax tries delivery 3 times before marking it Failed, and shows the failure reason on the invoice - for example **C3_NOT_REACHABLE** when the buyer's access point can't be reached.
-
-When an invoice is marked Failed this way, any tax data already reported to the FTA for it is withdrawn automatically.
-
-To resolve it:
-
-1. Check whether the buyer is registered on the Peppol network.
-2. If the buyer is not on Peppol, resubmit the invoice with the dummy Peppol ID.
-
-See [Status Lifecycle - C3 is Temporarily Down](/countries/uae/invoice-lifecycle/status-lifecycle#c3-is-temporarily-down) for how both statuses change along the way.
 
 ### Reading the error banner
 

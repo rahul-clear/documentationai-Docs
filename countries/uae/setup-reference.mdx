@@ -55,8 +55,6 @@ There are two statuses available in the ClearTax e-invoicing product:
 - **Processing** - the TDD has been received by C5
 - **Accepted** - the TDD has been validated successfully by C5
 - **Withdrawn** - the TDD has been withdrawn from C5's records due to failure of invoice exchange
-- **Failed** - delivery to the buyer's access point (C3) could not be completed after 3 attempts, for example reason C3_NOT_REACHABLE. Any TDD already accepted by C5 is withdrawn automatically
-- **Rejected** - the invoice was rejected during processing
 
 ### Scenario: Happy Case
 
@@ -108,14 +106,14 @@ Invoices could fail validation at C3 in the following cases:
 | 2 | Invoice Validated by C2 | Pending | Not Submitted |
 | 3 | Invoice Sent by C2 to C3 | Submitted to Exchange Network | Not Submitted |
 | 4 | TDD Created | Submitted to Exchange Network | Not Submitted |
-| 5 | Invoice Reception Failure by C3 (attempt 1 of 3) | Submitted to Exchange Network | Not Submitted |
+| 5 | Invoice Reception Failure by C3 (1/3 Retry) | Submitted to Exchange Network | Not Submitted |
 | 6 | TDD Received by C5 | Submitted to Exchange Network | Processing |
-| 7 | Invoice Reception Failure by C3 (attempt 2 of 3) | Submitted to Exchange Network | Processing |
+| 7 | Invoice Reception Failure by C3 (2/3 Retry) | Submitted to Exchange Network | Processing |
 | 8 | TDD Validated by C5 | Submitted to Exchange Network | Accepted |
-| 9 | Invoice Reception Failure by C3 (attempt 3 of 3) - failure reason C3_NOT_REACHABLE | Failed | Accepted |
-| 10 | Accepted TDD withdrawn from C5 automatically | Failed | Failed |
+| 9 | Invoice Reception Failure by C3 (3/3 Retry) | Failed | Accepted |
+| 10 | TDD Withdrawn from C5 | Failed | Withdrawn |
 
-**Next steps for the user/taxpayer:** Check whether the buyer is registered on the Peppol network. If not, resubmit the invoice with the dummy Peppol ID.
+**Next steps for the user/taxpayer:** Retry the invoice at a later point in time without changing any part of the invoice data.
 
 ### Scenario: FTA Validation Issue on the TDD
 
