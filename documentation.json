@@ -135,10 +135,6 @@
                         "path": "countries/uae/invoice-lifecycle/status-lifecycle"
                       }
                     ]
-                  },
-                  {
-                    "title": "Changelog",
-                    "path": "countries/uae/changelog"
                   }
                 ]
               },
