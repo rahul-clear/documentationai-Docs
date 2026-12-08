@@ -212,15 +212,14 @@ When a document fails validation or submission, ClearTax surfaces the errors in 
 
 ### Why is my invoice Failed?
 
-An invoice is marked **Failed** when it can't be delivered to the buyer's Peppol access point. ClearTax tries delivery 3 times before marking it Failed, and shows the failure reason on the invoice - for example **C3_NOT_REACHABLE** when the buyer's access point can't be reached. This usually means the buyer is not registered on Peppol, or the buyer's Peppol ID or endpoint is wrong.
+An invoice is marked **Failed** when it can't be delivered to the buyer's Peppol access point. ClearTax tries delivery 3 times before marking it Failed, and shows the failure reason on the invoice - for example **C3_NOT_REACHABLE** when the buyer's access point can't be reached.
 
-When an invoice is marked Failed this way, any tax data already reported to the FTA for it is withdrawn automatically. You don't need to cancel it yourself.
+When an invoice is marked Failed this way, any tax data already reported to the FTA for it is withdrawn automatically.
 
 To resolve it:
 
-1. Check that the buyer's Peppol ID is correct and registered on the Peppol network.
-2. Correct the buyer details if needed.
-3. Submit the invoice again.
+1. Check whether the buyer is registered on the Peppol network.
+2. If the buyer is not on Peppol, resubmit the invoice with the dummy Peppol ID.
 
 See [Status Lifecycle - C3 is Temporarily Down](/countries/uae/invoice-lifecycle/status-lifecycle#c3-is-temporarily-down) for how both statuses change along the way.
 

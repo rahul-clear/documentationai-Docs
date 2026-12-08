@@ -71,13 +71,12 @@ Invoices can fail validation at C3 in the following cases:
 | 10 | Invoice Reception Failure by C3 (attempt 3 of 3) - failure reason C3_NOT_REACHABLE | Failed | Accepted |
 | 11 | Accepted TDD withdrawn from C5 automatically | Failed | Failed |
 
-ClearTax tries to deliver the invoice to C3 3 times in total. After the third failed attempt, the invoice is marked **Failed** with the reason **C3_NOT_REACHABLE**, and any TDD already accepted by the FTA is withdrawn automatically - you don't need to cancel it yourself.
+ClearTax tries to deliver the invoice to C3 3 times in total. After the third failed attempt, the invoice is marked **Failed** with the reason **C3_NOT_REACHABLE**, and any TDD already accepted by the FTA is withdrawn automatically.
 
 **Next steps for the user/taxpayer:**
 
-1. Check that the buyer's Peppol ID is correct and registered on the Peppol network.
-2. Correct the buyer details if needed.
-3. Submit the invoice again.
+1. Check whether the buyer is registered on the Peppol network.
+2. If the buyer is not on Peppol, resubmit the invoice with the dummy Peppol ID.
 
 ## Invoice Validation Failed at C5
 
