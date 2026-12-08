@@ -1,0 +1,25 @@
+---
+title: Changelog
+description: 'Product changes to ClearTax e-Invoicing for the UAE, newest first'
+---
+Product changes to ClearTax e-Invoicing for the UAE, newest first.
+
+<Update label="2026-12-08" description="Failure handling for undeliverable invoices" tags={["Improvement"]}>
+  An invoice's **Government Reporting Status** can now end in **Failed** or **Rejected**. Previously, invoices whose delivery or reporting failed could stay in **Processing**.
+
+  - When the buyer's access point (C3) can't be reached, ClearTax tries delivery 3 times in total, then marks the invoice **Failed** with the reason **C3_NOT_REACHABLE**.
+  - Any tax data (TDD) already accepted by the FTA for a Failed invoice is withdrawn automatically. You don't need to cancel it yourself.
+  - Sales and Purchase Documents show Failed documents and their failure reason, and the Government Reporting Status filter includes Failed and Rejected.
+
+  To resolve a Failed invoice, check that the buyer's Peppol ID is correct and registered on the Peppol network, correct the buyer details if needed, and submit the invoice again. See [Why is my invoice Failed?](/countries/uae/product-guide/sales-documents#why-is-my-invoice-failed) and [Status Lifecycle](/countries/uae/invoice-lifecycle/status-lifecycle#c3-is-temporarily-down).
+</Update>
+
+<Update label="2026-12-08" description="New ClearTax onboarding flow" tags={["New Feature"]}>
+  Setting up a new workspace on ClearTax now takes three steps after sign-up: **Welcome**, **Add Country** and **Create Business Profile**. In Create Business Profile you enter your EmaraTax email ID, verify it with a one-time code, and select the TINs to add. The TRN, business names and PEPPOL IDs are fetched from EmaraTax.
+
+  - The VAT Registration Type selection and the manual business profile step are no longer needed.
+  - TINs must already be onboarded on EmaraTax with ClearTax as ASP before they can be fetched. The EmaraTax side of onboarding is unchanged.
+  - Additional TRNs and TINs are added from **Business settings > Add business > Add TRNs & TINs**, using the same fetch, verify and select steps.
+
+  See [Onboarding via EmaraTax](/countries/uae/end-user-onboarding/onboarding-via-emaratax), [Onboarding via ClearTax](/countries/uae/end-user-onboarding/onboarding-via-cleartax) and [New Entity Onboarding](/countries/uae/end-user-onboarding/entity-onboarding).
+</Update>
