@@ -4,6 +4,18 @@ description: Site-wide release notes and versioning information
 ---
 Release notes for ClearTax's E-Invoicing products and documentation, newest first.
 
+<Update label="2026-12-10" description="UAE - Invoice Status Lifecycle for billed, self-billed, fixed Peppol ID and received invoices" tags={["UAE", "Improvement"]}>
+  - **Document Status by invoice type.** Statuses are now listed separately for sent invoices (sales billing, purchase self-billing) and received invoices (purchase billing, sales self-billing), including **Delivered to Seller Network**, **Delivered to Seller** and **Received**.
+  - **Pending** applies only to invoices uploaded manually via Excel, not to API, SFTP or GL stream integrations.
+  - **New lifecycles:** self-billed invoices, invoices sent to fixed Peppol IDs, and received invoices.
+  - **C5 is Temporarily Down:** the Government Reporting Status stays **Not Submitted** during retries and moves to **Failed** after the third attempt.
+
+  **Pages updated:**
+
+  - [Invoice Lifecycle - Overview](/countries/uae/invoice-lifecycle/overview#document-and-government-reporting-status) - invoice type table; Document Status for sent and received invoices; failure reasons with codes; Withdrawn applies to sent invoices only
+  - [Invoice Lifecycle - Status Lifecycle](/countries/uae/invoice-lifecycle/status-lifecycle) - new Self-billed invoices, Fixed Peppol IDs and Received invoices sections; Pending note; C5 is Temporarily Down retry rows
+</Update>
+
 <Update label="2026-12-08" description="UAE - C3 and C5 failure handling (Phase 1)" tags={["UAE", "Improvement"]}>
   - **Two new Government Reporting statuses: Rejected and Failed.** Rejected means the FTA rejected the tax report (the reason is shown). Failed means the FTA never answered after 3 attempts, or the report couldn't be delivered. Previously, these stayed in **Processing**.
   - **Faster retries to the buyer (C3).** Up to 3 attempts; the final status is shown within about 30 minutes instead of up to 45.

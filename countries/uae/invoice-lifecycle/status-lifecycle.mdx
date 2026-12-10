@@ -1,14 +1,25 @@
 ---
 title: Status Lifecycle
-description: 'How the Document Status and Government Reporting Status of a UAE invoice change in the happy case and in each failure scenario'
+description: 'How the Document Status and Government Reporting Status of a UAE invoice change for billed, self-billed, fixed Peppol ID and received invoices, in the happy case and in each failure scenario'
 ---
 The tables below show how invoice statuses change in the product in each case. For what each corner (C1-C5) and each status means, see the [Invoice Lifecycle Overview](/countries/uae/invoice-lifecycle/overview).
 
-## Happy Case
+- [Billed invoices](#billed-invoices)
+- [Self-billed invoices](#self-billed-invoices)
+- [Fixed Peppol IDs](#fixed-peppol-ids)
+- [Received invoices](#received-invoices)
+
+<Note>
+Row 1 (Pending) applies only to invoices uploaded via Excel. Invoices sent via API, SFTP or GL stream start from row 2.
+</Note>
+
+## Billed invoices
+
+### Happy Case
 
 | S.No | Event | Document Status | Government Reporting Status |
 | --- | --- | --- | --- |
-| 1 | Invoice not sent to C2 | Pending | Not Submitted |
+| 1 | Invoice uploaded but not sent to C2 | Pending | Not Submitted |
 | 2 | Invoice Received by C2 | Submitted to Exchange Network | Not Submitted |
 | 3 | Invoice Validated by C2 | Submitted to Exchange Network | Not Submitted |
 | 4 | TDD Created | Submitted to Exchange Network | Not Submitted |
@@ -19,11 +30,11 @@ The tables below show how invoice statuses change in the product in each case. F
 | 9 | Invoice Received by C4 | Delivered to Buyer | Processing |
 | 10 | TDD Validated by C5 | Delivered to Buyer | Accepted |
 
-## Invoice Validation Failed at C2
+### Invoice Validation Failed at C2
 
 | S.No | Event | Document Status | Government Reporting Status |
 | --- | --- | --- | --- |
-| 1 | Invoice not sent to C2 | Pending | Not Submitted |
+| 1 | Invoice uploaded but not sent to C2 | Pending | Not Submitted |
 | 2 | Invoice Received by C2 | Submitted to Exchange Network | Not Submitted |
 | 3 | Invoice Validation Failed by C2 | Failed | Not Submitted |
 
@@ -31,7 +42,7 @@ The tables below show how invoice statuses change in the product in each case. F
 
 - Check the failure reason, modify the invoice accordingly and attempt again.
 
-## Invoice Validation Failed at C3
+### Invoice Validation Failed at C3
 
 Invoices can fail validation at C3 in the following cases:
 
@@ -40,7 +51,7 @@ Invoices can fail validation at C3 in the following cases:
 
 | S.No | Event | Document Status | Government Reporting Status |
 | --- | --- | --- | --- |
-| 1 | Invoice not sent to C2 | Pending | Not Submitted |
+| 1 | Invoice uploaded but not sent to C2 | Pending | Not Submitted |
 | 2 | Invoice Received by C2 | Submitted to Exchange Network | Not Submitted |
 | 3 | Invoice Validated by C2 | Submitted to Exchange Network | Not Submitted |
 | 4 | Invoice Sent by C2 to C3 | Submitted to Exchange Network | Not Submitted |
@@ -55,11 +66,11 @@ Invoices can fail validation at C3 in the following cases:
 
 - Check the failure reason, modify the invoice accordingly and attempt again.
 
-## C3 is Temporarily Down
+### C3 is Temporarily Down
 
 | S.No | Event | Document Status | Government Reporting Status |
 | --- | --- | --- | --- |
-| 1 | Invoice not sent to C2 | Pending | Not Submitted |
+| 1 | Invoice uploaded but not sent to C2 | Pending | Not Submitted |
 | 2 | Invoice Received by C2 | Submitted to Exchange Network | Not Submitted |
 | 3 | Invoice Validated by C2 | Submitted to Exchange Network | Not Submitted |
 | 4 | Invoice Sent by C2 to C3 | Submitted to Exchange Network | Not Submitted |
@@ -77,7 +88,7 @@ ClearTax makes up to 3 attempts, and the final status is shown within about 30 m
 
 - Check that the buyer is registered on Peppol. If the buyer's access point was only temporarily down, retry the invoice later without changing any part of the invoice data.
 
-## Invoice Validation Failed at C5
+### Invoice Validation Failed at C5
 
 Invoices can fail validation at C5 in the following cases:
 
@@ -86,7 +97,7 @@ Invoices can fail validation at C5 in the following cases:
 
 | S.No | Event | Document Status | Government Reporting Status |
 | --- | --- | --- | --- |
-| 1 | Invoice not sent to C2 | Pending | Not Submitted |
+| 1 | Invoice uploaded but not sent to C2 | Pending | Not Submitted |
 | 2 | Invoice Received by C2 | Submitted to Exchange Network | Not Submitted |
 | 3 | Invoice Validated by C2 | Submitted to Exchange Network | Not Submitted |
 | 4 | Invoice Sent by C2 to C3 | Submitted to Exchange Network | Not Submitted |
@@ -102,20 +113,20 @@ Invoices can fail validation at C5 in the following cases:
 - The invoice has been delivered to the buyer; only the TDD was rejected. Check the rejection reason shown on the invoice.
 - Raise a ticket from [Support Desk](/countries/uae/product-guide/support-desk) with the document number so the ClearTax team can look into it.
 
-## C5 is Temporarily Down
+### C5 is Temporarily Down
 
 | S.No | Event | Document Status | Government Reporting Status |
 | --- | --- | --- | --- |
-| 1 | Invoice not sent to C2 | Pending | Not Submitted |
+| 1 | Invoice uploaded but not sent to C2 | Pending | Not Submitted |
 | 2 | Invoice Received by C2 | Submitted to Exchange Network | Not Submitted |
 | 3 | Invoice Validated by C2 | Submitted to Exchange Network | Not Submitted |
 | 4 | Invoice Sent by C2 to C3 | Submitted to Exchange Network | Not Submitted |
 | 5 | TDD Created | Submitted to Exchange Network | Not Submitted |
 | 6 | Invoice Received by C3 | Delivered to Buyer Network | Not Submitted |
 | 7 | Invoice Validated by C3 | Delivered to Buyer Network | Not Submitted |
-| 8 | TDD Reception Failure by C5 (attempt 1 of 3) | Delivered to Buyer Network | Processing |
-| 9 | Invoice Received by C4 | Delivered to Buyer | Processing |
-| 10 | TDD Reception Failure by C5 (attempt 2 of 3) | Delivered to Buyer | Processing |
+| 8 | TDD Reception Failure by C5 (attempt 1 of 3) | Delivered to Buyer Network | Not Submitted |
+| 9 | Invoice Received by C4 | Delivered to Buyer | Not Submitted |
+| 10 | TDD Reception Failure by C5 (attempt 2 of 3) | Delivered to Buyer | Not Submitted |
 | 11 | TDD Reception Failure by C5 (attempt 3 of 3) | Delivered to Buyer | Failed |
 
 ClearTax waits up to 10 minutes for C5's reply on each attempt. If C5 has not replied after 3 attempts, the Government Reporting Status shows **Failed**.
@@ -125,11 +136,11 @@ ClearTax waits up to 10 minutes for C5's reply on each attempt. If C5 has not re
 - The invoice has been delivered to the buyer; only the TDD could not be reported.
 - Raise a ticket from [Support Desk](/countries/uae/product-guide/support-desk) with the document number so the ClearTax team can look into it.
 
-## C4 is Permanently Not Reachable
+### C4 is Permanently Not Reachable
 
 | S.No | Event | Document Status | Government Reporting Status |
 | --- | --- | --- | --- |
-| 1 | Invoice not sent to C2 | Pending | Not Submitted |
+| 1 | Invoice uploaded but not sent to C2 | Pending | Not Submitted |
 | 2 | Invoice Received by C2 | Submitted to Exchange Network | Not Submitted |
 | 3 | Invoice Validated by C2 | Submitted to Exchange Network | Not Submitted |
 | 4 | Invoice Sent by C2 to C3 | Submitted to Exchange Network | Not Submitted |
@@ -144,3 +155,109 @@ ClearTax waits up to 10 minutes for C5's reply on each attempt. If C5 has not re
 **Next steps for the user/taxpayer:**
 
 - Contact the buyer offline and ask them to share the correct Peppol endpoint that can actively receive invoices. Do not send any fresh invoices to the endpoint that has been marked as permanently unavailable.
+
+## Self-billed invoices
+
+In self-billing, the buyer issues the invoice on the seller's behalf, so C1 is the Buyer and C4 is the Seller. Self-billed invoices go through the same scenarios as [billed invoices](#billed-invoices), with the same events, retries and Government Reporting Status at every step. Only these differ:
+
+| Billed invoices | Self-billed invoices |
+| --- | --- |
+| Document Status **Delivered to Buyer Network** | Document Status **Delivered to Seller Network** |
+| Document Status **Delivered to Buyer** | Document Status **Delivered to Seller** |
+| C3 is Temporarily Down: check that the **buyer** is registered on Peppol | C3 is Temporarily Down: check that the **seller** is registered on Peppol |
+| C4 is Permanently Not Reachable: contact the **buyer** for the correct Peppol endpoint | C4 is Permanently Not Reachable: contact the **seller** for the correct Peppol endpoint |
+
+## Fixed Peppol IDs
+
+These cases apply to billed and self-billed invoices sent to fixed Peppol IDs. The invoice is not sent on to C3, so the Document Status stays **Submitted to Exchange Network** while the TDD is reported to C5.
+
+### Happy Case
+
+| S.No | Event | Document Status | Government Reporting Status |
+| --- | --- | --- | --- |
+| 1 | Invoice uploaded but not sent to C2 | Pending | Not Submitted |
+| 2 | Invoice Received by C2 | Submitted to Exchange Network | Not Submitted |
+| 3 | Invoice Validated by C2 | Submitted to Exchange Network | Not Submitted |
+| 4 | TDD Created | Submitted to Exchange Network | Not Submitted |
+| 5 | TDD Received by C5 | Submitted to Exchange Network | Processing |
+| 6 | TDD Validated by C5 | Submitted to Exchange Network | Accepted |
+
+### Invoice Validation Failed at C2
+
+Same as [Invoice Validation Failed at C2](#invoice-validation-failed-at-c2) for billed invoices: the Document Status moves to **Failed** and the Government Reporting Status stays **Not Submitted**. Check the failure reason, modify the invoice accordingly and attempt again.
+
+### Invoice Validation Failed at C5
+
+| S.No | Event | Document Status | Government Reporting Status |
+| --- | --- | --- | --- |
+| 1 | Invoice uploaded but not sent to C2 | Pending | Not Submitted |
+| 2 | Invoice Received by C2 | Submitted to Exchange Network | Not Submitted |
+| 3 | Invoice Validated by C2 | Submitted to Exchange Network | Not Submitted |
+| 4 | TDD Created | Submitted to Exchange Network | Not Submitted |
+| 5 | TDD Received by C5 | Submitted to Exchange Network | Processing |
+| 6 | TDD Rejected by C5 - rejection reason shown | Submitted to Exchange Network | Rejected |
+
+**Next steps for the user/taxpayer:**
+
+- Check the rejection reason shown on the invoice.
+- Raise a ticket from [Support Desk](/countries/uae/product-guide/support-desk) with the document number so the ClearTax team can look into it.
+
+### C5 is Temporarily Down
+
+| S.No | Event | Document Status | Government Reporting Status |
+| --- | --- | --- | --- |
+| 1 | Invoice uploaded but not sent to C2 | Pending | Not Submitted |
+| 2 | Invoice Received by C2 | Submitted to Exchange Network | Not Submitted |
+| 3 | Invoice Validated by C2 | Submitted to Exchange Network | Not Submitted |
+| 4 | TDD Created | Submitted to Exchange Network | Not Submitted |
+| 5 | TDD Reception Failure by C5 (attempt 1 of 3) | Submitted to Exchange Network | Not Submitted |
+| 6 | TDD Reception Failure by C5 (attempt 2 of 3) | Submitted to Exchange Network | Not Submitted |
+| 7 | TDD Reception Failure by C5 (attempt 3 of 3) | Submitted to Exchange Network | Failed |
+
+**Next steps for the user/taxpayer:**
+
+- Raise a ticket from [Support Desk](/countries/uae/product-guide/support-desk) with the document number so the ClearTax team can look into it.
+
+## Received invoices
+
+These cases apply to invoices you receive (purchase invoices, and self-billed sales invoices). ClearTax acts as C3 and reports the TDD to C5. The Pending row does not apply.
+
+### Happy Case
+
+| S.No | Event | Document Status | Government Reporting Status |
+| --- | --- | --- | --- |
+| 1 | Invoice Received by C3 | - | Not Submitted |
+| 2 | Invoice Validated by C3 | Received | Not Submitted |
+| 3 | TDD Created | Received | Not Submitted |
+| 4 | TDD Received by C5 | Received | Processing |
+| 5 | TDD Validated by C5 | Received | Accepted |
+
+### Invoice Validation Failed at C5
+
+| S.No | Event | Document Status | Government Reporting Status |
+| --- | --- | --- | --- |
+| 1 | Invoice Received by C3 | - | Not Submitted |
+| 2 | Invoice Validated by C3 | Received | Not Submitted |
+| 3 | TDD Created | Received | Not Submitted |
+| 4 | TDD Received by C5 | Received | Processing |
+| 5 | TDD Rejected by C5 - rejection reason shown | Received | Rejected |
+
+**Next steps for the user/taxpayer:**
+
+- Check the rejection reason shown on the invoice.
+- Raise a ticket from [Support Desk](/countries/uae/product-guide/support-desk) with the document number so the ClearTax team can look into it.
+
+### C5 is Temporarily Down
+
+| S.No | Event | Document Status | Government Reporting Status |
+| --- | --- | --- | --- |
+| 1 | Invoice Received by C3 | - | Not Submitted |
+| 2 | Invoice Validated by C3 | Received | Not Submitted |
+| 3 | TDD Created | Received | Not Submitted |
+| 4 | TDD Reception Failure by C5 (attempt 1 of 3) | Received | Not Submitted |
+| 5 | TDD Reception Failure by C5 (attempt 2 of 3) | Received | Not Submitted |
+| 6 | TDD Reception Failure by C5 (attempt 3 of 3) | Received | Failed |
+
+**Next steps for the user/taxpayer:**
+
+- Raise a ticket from [Support Desk](/countries/uae/product-guide/support-desk) with the document number so the ClearTax team can look into it.

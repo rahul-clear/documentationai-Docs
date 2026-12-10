@@ -2,7 +2,7 @@
 title: Overview
 description: >-
   How UAE invoices move across the 5 Corner Peppol network, and the Document and
-  Government Reporting statuses ClearTax shows for them
+  Government Reporting statuses ClearTax shows for billed and self-billed invoices
 ---
 ## 5 Corner Peppol Exchange Network
 
@@ -26,7 +26,7 @@ The 5 corners are:
 
 Reporting to the FTA happens in the form of a **Tax Data Document (TDD)**, which is a subset of the fields of the invoice.
 
-ClearTax can act as either access point, or both, depending on the taxpayers' selection of ASPs.
+ClearTax can act as C2, C3 or both, depending on the ASPs chosen by the Seller and Buyer.
 
 ## Document and Government Reporting Status
 
@@ -35,43 +35,54 @@ The ClearTax e-invoicing product shows two statuses for every invoice:
 - **Document Status** - Tracks invoice exchange between sender and recipient
 - **Government Reporting Status** - Tracks reporting of the invoice data (Tax Data Document) to the FTA
 
+Which statuses an invoice can show depends on whether you send it or receive it:
+
+| Invoice type | Billing | Self-Billing |
+| --- | --- | --- |
+| **Sent** (ClearTax is C2) | Sales (AR) invoices | Purchase (AP) invoices |
+| **Received** (ClearTax is C3) | Purchase (AP) invoices | Sales (AR) invoices |
+
 ### Document Status
 
-| Status                            | Meaning                                      |
-| --------------------------------- | -------------------------------------------- |
-| **Pending**                       | The invoice has not been sent to C2          |
-| **Submitted to Exchange Network** | The invoice has been received by C2          |
-| **Delivered to Buyer Network**    | The invoice has been received by C3          |
-| **Delivered to Buyer**            | The invoice has been received by C4          |
-| **Failed**                        | The invoice delivery to the buyer has failed |
+**Sent invoices** - Sales (AR) Billing and Purchase (AP) Self-Billing:
 
-An invoice can move to **Failed** for any of the following reasons:
-
-- Syntax/Business rule validation failed at C2. The errors are shown on the invoice.
-- A failure after C2. The invoice shows one of these failure reasons:
-
-| Failure reason | Meaning |
+| Status | Meaning |
 | --- | --- |
-| **C3_NOT_REACHABLE** | The buyer's access point (C3) can't be reached, for example because the buyer isn't registered on Peppol |
-| **MLS_TIMEOUT** | The invoice was sent, but the buyer's access point never confirmed delivery |
-| **C3_VALIDATION_ERROR** | The buyer's access point rejected the invoice. Its reason is shown |
-| **C4_NOT_REACHABLE** | The buyer's access point accepted the invoice but couldn't deliver it to the buyer (C4) |
+| **Pending** | The invoice has been uploaded manually via Excel to the web portal and is yet to be sent to C2. This does not apply to API, SFTP or GL stream integrated users |
+| **Submitted to Exchange Network** | The invoice has been received and validated by C2 |
+| **Delivered to Buyer Network** / **Delivered to Seller Network** | The invoice has been received by C3 (the Buyer's ASP, or the Seller's ASP for self-billing) |
+| **Delivered to Buyer** / **Delivered to Seller** | The invoice has been received by C4 (the Buyer, or the Seller for self-billing) |
+| **Failed** | The invoice delivery to C4 has failed. See the failure reasons below |
+
+**Received invoices** - Purchase (AP) Billing and Sales (AR) Self-Billing:
+
+| Status | Meaning |
+| --- | --- |
+| **Received** | The invoice has been received and validated by C3 (the Buyer's ASP, or the Seller's ASP for self-billing) |
+
+A sent invoice can move to **Failed** for any of the following reasons. Except for a failure at C2, the invoice shows the failure reason code:
+
+| Reason | Failure reason code | Meaning |
+| --- | --- | --- |
+| **Validation failure at C2** | - | The invoice failed syntax/business rule validation at C2. The errors are shown on the invoice |
+| **C3 is down** | **C3_NOT_REACHABLE** | C3 can't be reached, for example because the recipient isn't registered on Peppol, and all 3 automatic attempts are used up |
+| **Validation failure at C3** | **C3_VALIDATION_ERROR** | C3 rejected the invoice. Its reason is shown |
+| **C4 is permanently not reachable** | **C4_NOT_REACHABLE** | C3 accepted the invoice but couldn't deliver it to C4 |
+| **No delivery confirmation** | **MLS_TIMEOUT** | The invoice was sent, but C3 never confirmed delivery |
 
 ClearTax makes up to 3 attempts to deliver the invoice to C3, and the final status is shown within about 30 minutes.
 
 ### Government Reporting Status
 
-| Status            | Meaning                                                                         |
-| ----------------- | ------------------------------------------------------------------------------- |
-| **Not Submitted** | The TDD has not been sent to C5                                                 |
-| **Processing**    | The TDD has been received by C5                                                 |
-| **Accepted**      | The TDD has been validated successfully by C5                                   |
-| **Rejected**      | C5 rejected the TDD. The rejection reason is shown                              |
-| **Failed**        | C5 did not reply after 3 attempts, or the TDD couldn't be delivered to C5       |
-| **Withdrawn**     | The invoice exchange failed after C5 had accepted the TDD, so ClearTax withdrew the TDD automatically |
+| Status | Meaning |
+| --- | --- |
+| **Not Submitted** | The TDD has not been sent to C5 (FTA) |
+| **Processing** | The TDD has been received by C5 |
+| **Accepted** | The TDD has been validated successfully by C5 |
+| **Rejected** | C5 rejected the TDD. The rejection reason is shown |
+| **Failed** | The TDD could not be sent to C5, or C5 did not reply within 10 minutes, after 3 attempts |
+| **Withdrawn** | Sent invoices only. The invoice delivery to C4 failed after C5 had accepted the TDD, so ClearTax withdrew the TDD from C5's records automatically |
 
-ClearTax makes up to 3 attempts to report each TDD, waiting up to 10 minutes for C5's reply each time. When the attempts are used up, the status shows **Failed** or **Rejected** instead of staying in **Processing**. A TDD is withdrawn only if C5 had already accepted it.
+For sent invoices, ClearTax reports the TDD as C2. For received invoices, ClearTax reports the TDD as C3.
 
-The same statuses apply to the buyer's own TDD for received invoices, and to self-billed invoices, where buyer and seller are swapped (for example, **Delivered to Seller**).
-
-See [Status Lifecycle](/countries/uae/invoice-lifecycle/status-lifecycle) for how these two statuses change together in each scenario.
+See [Status Lifecycle](/countries/uae/invoice-lifecycle/status-lifecycle) for how these two statuses change together in each scenario, for billed, self-billed, fixed Peppol ID and received invoices.
